@@ -1,0 +1,32 @@
+Required Versions
+Festo Automation Suite Version: 2.12.0.436
+FAS CMMT-AS Plug-In Version: 2.12.0.60130
+CMMT-AS Firmware: 37.1.4
+
+Network Settings
+X18
+IPv4 Address: 192.168.4.21
+Subnet Mask: 255.255.255.0
+Gateway Address: n/a   
+
+Program Execution for IO Safety Control (default)
+1. Connect to the drive via FAS Scan
+2. Read from the drive all parameters
+3. Navigate to the Control page
+4. Click the Record Table sub-page
+5. Click Start on Record 1 - Brake Check
+6. Click Start on Record 2 - Homing
+7. Click Start on Record 10 - Velocity Mode. Drive will torque-out if you let it hit the end position. Press Input "1" to transition
+to Position Control Records starting at Record 20
+8. Click Start on Record 20 - Position Mode
+
+Program Execution for Fieldbus Safety Control
+1. Connect to the drive via FAS Scan
+2. Read from the drive all parameters
+3. Changes for Load Power enable and Safety Fieldbus Configuration are required to work with PROFISAFE-capable PLCs
+
+Cleanup
+1. Stop the Record Table motion
+2. Retract the actuator to 0.00mm
+3. Return all settings to the defaults noted above
+4. Power off the system and pack both demo cases
